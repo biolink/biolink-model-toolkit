@@ -21,7 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [ "3.10", "3.11", "3.12", "3.13" ]
+        # Pull requests test only the lowest and highest supported Python
+        # versions; pushes to master and scheduled runs test the full range.
+        python: ${{ github.event_name == 'pull_request' && fromJSON('["3.11", "3.14"]') || fromJSON('["3.11", "3.12", "3.13", "3.14"]') }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:

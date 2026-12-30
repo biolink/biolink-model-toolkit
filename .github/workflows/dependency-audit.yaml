@@ -42,8 +42,19 @@ jobs:
           python-version: 3.13
 
       # Step 1: Run uv audit to check for vulnerabilities (CVEs)
+      #
+      # Ignored advisories (docutils, fixed in 0.23.1): docutils is held at
+      # 0.18.1 by the docs stack -- every current Sphinx release caps
+      # docutils below 0.23 (Sphinx 9.1 allows <0.23), so the patched
+      # version is unresolvable. docutils is a dev-only dependency used to
+      # build our own docs from trusted input. Remove these ignores once
+      # Sphinx permits docutils>=0.23.1 and the docs stack is upgraded.
+      #   GHSA-c3cf-rq9c-2hg9 (high), GHSA-v94f-35v7-v735 (medium)
       - name: Audit lockfile for CVEs
-        run: uv audit
+        run: >-
+          uv audit
+          --ignore GHSA-c3cf-rq9c-2hg9
+          --ignore GHSA-v94f-35v7-v735
 
       # Step 2: Run a sync. If a package contains known malware,
       # the OSV-lookup triggers an immediate, non-zero failure exit.
