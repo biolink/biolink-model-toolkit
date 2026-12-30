@@ -15,7 +15,7 @@ authors = [
     {name="Nomi Harris"},
     {name="Patrick Wang", email="patrick@covar.com"},
 ]
-requires-python = ">=3.10,<4"
+requires-python = ">=3.11.5,<4"
 license = "BSD-3-Clause"
 readme = "README.md"
 repository = "https://github.com/biolink/biolink-model-toolkit"
@@ -29,10 +29,10 @@ classifiers = [
     "Intended Audience :: Healthcare Industry",
     "License :: OSI Approved :: BSD License",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13"
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14"
 ]
 dependencies = [
     "deprecation>=2.1.0,<3.0.0",
