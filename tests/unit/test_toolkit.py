@@ -377,9 +377,12 @@ def test_filter_values_on_slot(toolkit):
             False,
             True   # outcome == pass
         ),
-        (   # query 8 - mixin doesn't have a suitable 'object' constraint, so it cannot be selected
-            "chemical to entity association mixin",
-            ["chemical entity or gene or gene product"],
+        (   # query 8 - mixin doesn't have a suitable 'object' constraint, so it cannot be selected.
+            #           Biolink 4.5.0 removed the deprecated '* to entity association mixin' classes,
+            #           so we use 'phenotypic feature to entity association mixin', which has the same
+            #           shape: a 'subject' slot_usage but no 'object' slot_usage.
+            "phenotypic feature to entity association mixin",
+            ["phenotypic feature"],
             ["affects"],
             ["named thing"],
             False,

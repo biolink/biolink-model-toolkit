@@ -37,7 +37,7 @@ classifiers = [
 dependencies = [
     "deprecation>=2.1.0,<3.0.0",
     "casefy>=1.1.0,<2.0.0",
-    "biolink-model>=4.4.4,<5.0.0",
+    "biolink-model==4.5.0",
     # Imported directly by src/bmt/toolkit.py. Declared explicitly rather than
     # relied on transitively: biolink-model 4.4.4 slimmed its runtime deps to
     # pydantic + linkml-runtime, so these now only reach us via linkml-runtime.
