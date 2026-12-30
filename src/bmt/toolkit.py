@@ -25,7 +25,7 @@ Url = str
 Path = str
 PredicateMap = Url | PathLike[str] | TextIO | Mapping[str, Any]
 
-LATEST_BIOLINK_RELEASE = "4.4.4"
+LATEST_BIOLINK_RELEASE = "4.5.0"
 
 BIOLINK_MODEL_RAW_BASEURL = f"https://raw.githubusercontent.com/biolink/biolink-model/v{LATEST_BIOLINK_RELEASE}/"
 REMOTE_PATH = f"{BIOLINK_MODEL_RAW_BASEURL}biolink-model.yaml"
@@ -345,9 +345,8 @@ class Toolkit(object):
             #     druggable gene to disease association
             #         mixins:
             #         - entity to disease association mixin
-            #         - gene to entity association mixin
             #
-            # the mixins would have a 'subject' slot_usage for Gene and 'object' usage for Disease
+            # the mixin would have an 'object' slot_usage for Disease
             for mixin_name in element["mixins"]:
                 mixin: Element = self.get_element(mixin_name)
                 slot_definition = self.get_local_slot_usage(mixin, slot)
