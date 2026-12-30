@@ -24,26 +24,37 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Pin uv to a known-good, recent release. Pinned by commit SHA rather than
       # tag: tags are mutable, and a compromised third-party action can be
       # re-tagged in place (see the tj-actions/changed-files incident).
       - name: Install uv and setup uv caching
-        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
 
       - name: Set up Python
-        uses: actions/setup-python@v6.2.0
+        uses: actions/setup-python@v7
         id: setup-python
         with:
           python-version: 3.13
 
       # Step 1: Run uv audit to check for vulnerabilities (CVEs)
+      #
+      # Ignored advisories (docutils, fixed in 0.23.1): docutils is held at
+      # 0.18.1 by the docs stack -- every current Sphinx release caps
+      # docutils below 0.23 (Sphinx 9.1 allows <0.23), so the patched
+      # version is unresolvable. docutils is a dev-only dependency used to
+      # build our own docs from trusted input. Remove these ignores once
+      # Sphinx permits docutils>=0.23.1 and the docs stack is upgraded.
+      #   GHSA-c3cf-rq9c-2hg9 (high), GHSA-v94f-35v7-v735 (medium)
       - name: Audit lockfile for CVEs
-        run: uv audit
+        run: >-
+          uv audit
+          --ignore GHSA-c3cf-rq9c-2hg9
+          --ignore GHSA-v94f-35v7-v735
 
       # Step 2: Run a sync. If a package contains known malware,
       # the OSV-lookup triggers an immediate, non-zero failure exit.
