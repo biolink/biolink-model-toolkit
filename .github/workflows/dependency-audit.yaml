@@ -30,7 +30,7 @@ jobs:
       # tag: tags are mutable, and a compromised third-party action can be
       # re-tagged in place (see the tj-actions/changed-files incident).
       - name: Install uv and setup uv caching
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
